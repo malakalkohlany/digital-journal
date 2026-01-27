@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Management{% endblock %}
+{% block page_title %}Management{% endblock %}
+
+{% block content %}
+
+<!-- ================= ORDERS ================= -->
+<section class="management-section">
+    <h2 id="orders">Orders</h2>
+
+    <div class="table-container">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Client ID</th>
+                    <th>Order Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>ORD001</td>
+                    <td>CL001</td>
+                    <td>2026-01-10</td>
+                    <td>$45.00</td>
+                    <td>Completed</td>
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('orders')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>ORD002</td>
+                    <td>CL003</td>
+                    <td>2026-01-12</td>
+                    <td>$120.00</td>
+                    <td>Pending</td>
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('orders')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="add-btn-wrapper">
+        <button class="add-btn" onclick="openForm('orders')">➕ Add Order</button>
+    </div>
+
+    <div class="form-overlay hidden" id="orders-form-overlay">
+        <form class="management-form">
+            <h3>Add / Update Order</h3>
+
+            <label>Order ID</label>
+            <input type="text">
+
+            <label>Client ID</label>
+            <input type="text">
+
+            <label>Order Date</label>
+            <input type="date">
+
+            <label>Total Amount</label>
+            <input type="number" step="0.01">
+
+            <label>Status</label>
+            <select>
+                <option>Pending</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Save</button>
+                <button type="button" class="cancel-btn" onclick="closeForm('orders')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<hr>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="management-section">
+    <h2 id="products">Products</h2>
+
+    <div class="table-container">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>PRD001</td>
+                    <td>Pencil</td>
+                    <td>Stationary</td>
+                    <td>$0.50</td>
+                    <td>100</td>
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('products')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>PRD002</td>
+                    <td>Notebook</td>
+                    <td>Stationary</td>
+                    <td>$2.00</td>
+                    <td>50</td>
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('products')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="add-btn-wrapper">
+        <button class="add-btn" onclick="openForm('products')">➕ Add Product</button>
+    </div>
+
+    <div class="form-overlay hidden" id="products-form-overlay">
+        <form class="management-form">
+            <h3>Add / Update Product</h3>
+
+            <label>Product ID</label>
+            <input type="text">
+
+            <label>Name</label>
+            <input type="text">
+
+            <label>Category</label>
+            <input type="text">
+
+            <label>Price</label>
+            <input type="number" step="0.01">
+
+            <label>Stock</label>
+            <input type="number">
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Save</button>
+                <button type="button" class="cancel-btn" onclick="closeForm('products')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<hr>
+
+<!-- ================= CLIENTS ================= -->
+<section class="management-section">
+    <h2 id="clients">Clients</h2>
+
+    <div class="table-container">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>Client ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Total Orders</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>CL001</td>
+                    <td>Alice</td>
+                    <td>alice@example.com</td>
+                    <td>+123456789</td>
+                    <td>5</td>
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('clients')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>CL003</td>
+                    <td>Bob</td>
+                    <td>bob@example.com</td>
+                    <td>+987654321</td>
+                    <td>2</td>
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('clients')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="add-btn-wrapper">
+        <button class="add-btn" onclick="openForm('clients')">➕ Add Client</button>
+    </div>
+
+    <div class="form-overlay hidden" id="clients-form-overlay">
+        <form class="management-form">
+            <h3>Add / Update Client</h3>
+
+            <label>Client ID</label>
+            <input type="text">
+
+            <label>Name</label>
+            <input type="text">
+
+            <label>Email</label>
+            <input type="email">
+
+            <label>Phone</label>
+            <input type="text">
+
+            <label>Total Orders</label>
+            <input type="number">
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Save</button>
+                <button type="button" class="cancel-btn" onclick="closeForm('clients')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

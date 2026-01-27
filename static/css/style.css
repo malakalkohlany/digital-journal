@@ -1,0 +1,374 @@
+/* ---------- General ---------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background-color: #2b2b2b;
+    box-shadow: 2px 0 10px #000;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background-color: #232323;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 13px;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: bold;
+    color: #996299;
+}
+
+.sidebar-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.sidebar a,
+.sidebar-parent {
+    display: block;
+    padding: 8px 16px;
+    font-size: 18px;
+    color: #ddd;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar-parent:hover {
+    background-color: #3e3e3e;
+    color: #996299;
+}
+
+.sub-list {
+    list-style: none;
+    padding-left: 19px;
+}
+
+.sub-list a {
+    font-size: 15px;
+    color: #8db99a;
+}
+
+/* ---------- Navbar ---------- */
+.topnav {
+    position: fixed;
+    top: 0;
+    left: 220px;
+    right: 0;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    background-color: #2b2b2b;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+    margin-left: 220px;
+    padding: 102px 32px 32px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: flex-start;
+    margin-bottom: 32px;
+}
+
+.card {
+    width: 220px;
+    height: 150px;
+    padding: 16px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #2c2c2c, #2b2b2b);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4), inset 0 -3px 5px rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 -3px 5px rgba(255,255,255,0.08);
+}
+
+.card-label {
+    font-size: 14px;
+    color: #8db99a;
+    margin-bottom: 8px;
+}
+
+.card-number {
+    font-size: 25px;
+    font-weight: 700;
+    color: #996299;
+    margin: 0;
+}
+
+.card-note {
+    margin-top: auto;
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* ---------- Lists ---------- */
+.lists {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.list {
+    flex: 1;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: #2b2b2b;
+}
+
+.list h3 {
+    color: #996299;
+}
+
+.list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #444;
+}
+
+/* ---------- Charts ---------- */
+.charts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.chart-container {
+    flex: 1 1 400px;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: #2b2b2b;
+}
+
+/* ---------- Tables ---------- */
+.table-container {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #2b2b2b;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.management-table th,
+.management-table td {
+    padding: 12px 16px;
+    text-align: left;
+    color: #ddd;
+    border-bottom: 1px solid #444;
+}
+
+.management-table th {
+    background-color: #232323;
+    color: #996299;
+}
+
+.management-table tr:hover {
+    background-color: #333;
+}
+
+/* Actions buttons */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    background: linear-gradient(145deg, #2c2c2c, #2b2b2b);
+    color: #8db99a;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 -2px 3px rgba(101,101,101,0.05);
+    transition: 0.2s;
+}
+
+.icon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.5), inset 0 -2px 3px rgba(255,255,255,0.08);
+    color: #996299;
+}
+
+/* ---------- Add Buttons ---------- */
+.add-btn-wrapper {
+    margin-top: 12px;
+    text-align: left;
+}
+
+.add-btn {
+    background-color: #232323;
+    color: #8db99a;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background-color: #2c2c2c;
+    color: #996299;
+    transform: translateY(-2px);
+}
+
+/* ---------- Form Overlay ---------- */
+.form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(30,30,30,0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 200;
+}
+
+.form-overlay.hidden {
+    display: none;
+}
+
+/* ---------- Form ---------- */
+.management-form {
+    background-color: #2b2b2b;
+    padding: 24px;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.management-form h3 {
+    color: #996299;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.management-form label {
+    font-size: 14px;
+    color: #8db99a;
+}
+
+.management-form input,
+.management-form select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background-color: #232323;
+    color: #ddd;
+}
+
+/* Form Buttons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.save-btn,
+.cancel-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.save-btn {
+    background-color: #996299;
+    color: #fff;
+}
+
+.save-btn:hover {
+    background-color: #b37fcf;
+}
+
+.cancel-btn {
+    background-color: #444;
+    color: #ddd;
+}
+
+.cancel-btn:hover {
+    background-color: #666;
+}
+
+/* ---------- Section Divider ---------- */
+hr {
+    border: none;
+    height: 2px;
+    background-color: #756575;
+    margin: 40px 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 102px 16px 16px;
+    }
+
+    .topnav {
+        left: 0;
+    }
+
+    .cards {
+        justify-content: center;
+    }
+}

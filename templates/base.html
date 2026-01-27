@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Flask static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="brand-logo">
+        <span class="brand-name">MonoNote</span>
+    </div>
+
+    <ul class="sidebar-list">
+    <li><a href="{{ url_for('overview') }}">Overview</a></li>
+    <li>
+        <a href="{{ url_for('management') }}" class="sidebar-parent">Management</a>
+        <ul class="sub-list">
+            <li><a href="{{ url_for('management') }}#orders">Orders</a></li>
+            <li><a href="{{ url_for('management') }}#products">Products</a></li>
+            <li><a href="{{ url_for('management') }}#clients">Clients</a></li>
+        </ul>
+    </li>
+</ul>
+
+</div>
+
+<!-- Top Navbar -->
+<div class="topnav">
+    <span class="page-title">{% block page_title %}{% endblock %}</span>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- Flask static JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
