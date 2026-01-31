@@ -372,3 +372,73 @@ hr {
         justify-content: center;
     }
 }
+
+/*------------- login page ---------------*/
+.login-page{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+}
+.login-box {
+    background: white;
+    color: #928d8d;
+    padding: 40px 35px;
+    border-radius: 12px;
+    width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centers content horizontally */
+    gap: 20px;
+    text-align: center;
+}
+
+/* reset margins */
+.login-box h2,
+.login-box form,
+.login-box input,
+.login-box button {
+    margin: 0;
+}
+
+/* stack inputs properly */
+.login-box form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* full width inputs */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* button */
+.login-box button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #435A60;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #0C2130;
+}
+
+.error {
+    color: #854565;
+    font-size: 13px;
+}
