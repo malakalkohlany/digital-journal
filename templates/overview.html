@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<!-- Cards -->
+<!--
 <div class="cards">
     <div class="card">
         <p class="card-label">Orders</p>
@@ -29,7 +29,6 @@
     </div>
 </div>
 
-<!-- Lists -->
 <div class="lists">
     <div class="list">
         <h3>Top 5 Products</h3>
@@ -47,7 +46,7 @@
     </div>
 </div>
 
-<!-- Charts -->
+
 <div class="charts">
     <div class="chart-container">
         <h3>Sales Over Time</h3>
@@ -56,6 +55,31 @@
     <div class="chart-container">
         <h3>Stock by Category</h3>
         <canvas id="stockChart"></canvas>
+    </div>
+</div> -->
+
+<div class="container">
+    <h2>Dashboard</h2>
+    <p>Logged in as: {{ role }}</p>
+
+    <!-- Summary Cards -->
+    <div class="cards">
+        {% for card in summary_cards %}
+        <div class="card">
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.value }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+        {% for chart in charts %}
+        <div class="chart-box">
+            <h4>{{ chart.title }}</h4>
+            <div>{{ chart.placeholder }}</div>
+        </div>
+        {% endfor %}
     </div>
 </div>
 

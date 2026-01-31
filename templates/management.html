@@ -5,7 +5,7 @@
 {% block content %}
 
 <!-- ================= ORDERS ================= -->
-<section class="management-section">
+<!-- <section class="management-section">
     <h2 id="orders">Orders</h2>
 
     <div class="table-container">
@@ -84,10 +84,10 @@
     </div>
 </section>
 
-<hr>
+<hr> -->
 
 <!-- ================= PRODUCTS ================= -->
-<section class="management-section">
+<!-- <section class="management-section">
     <h2 id="products">Products</h2>
 
     <div class="table-container">
@@ -162,10 +162,10 @@
     </div>
 </section>
 
-<hr>
+<hr> -->
 
 <!-- ================= CLIENTS ================= -->
-<section class="management-section">
+<!-- <section class="management-section">
     <h2 id="clients">Clients</h2>
 
     <div class="table-container">
@@ -238,6 +238,47 @@
             </div>
         </form>
     </div>
-</section>
+</section> -->
+
+
+
+<div class="container">
+    <h2>Management</h2>
+    <p>Role: {{ role }}</p>
+
+    <div class="controls">
+        {% if role == "employee" %}
+            <button onclick="location.href='/create-db'">Create Database</button>
+        {% endif %}
+        <button onclick="location.href='/add-doc'">Add Document</button>
+    </div>
+
+    <h3>{{ collection_name }}</h3>
+
+    <table>
+        <thead>
+            <tr>
+                {% for key in headers %}
+                    <th>{{ key }}</th>
+                {% endfor %}
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doc in documents %}
+            <tr>
+                {% for key in headers %}
+                    <td>{{ doc[key] }}</td>
+                {% endfor %}
+                <td>
+                    <a href="/edit/{{ doc['_id'] }}">Edit</a> |
+                    <a href="/delete/{{ doc['_id'] }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
 
 {% endblock %}
