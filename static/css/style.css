@@ -5,7 +5,7 @@ body {
     background-color: #1e1e1e;
     color: #ddd;
 }
-
+/* ---------- base ---------- */
 /* ---------- Sidebar ---------- */
 .sidebar {
     position: fixed;
@@ -95,6 +95,7 @@ body {
     padding: 102px 32px 32px;
 }
 
+/* ---------- Overview ---------- */
 /* ---------- Cards ---------- */
 .cards {
     display: flex;
@@ -139,34 +140,6 @@ body {
     margin-top: auto;
     font-size: 11px;
     color: #aaa;
-}
-
-/* ---------- Lists ---------- */
-.lists {
-    display: flex;
-    gap: 32px;
-    margin-bottom: 32px;
-}
-
-.list {
-    flex: 1;
-    padding: 16px;
-    border-radius: 10px;
-    background-color: #2b2b2b;
-}
-
-.list h3 {
-    color: #996299;
-}
-
-.list ul {
-    list-style: none;
-    padding: 0;
-}
-
-.list li {
-    padding: 8px 0;
-    border-bottom: 1px solid #444;
 }
 
 /* ---------- Charts ---------- */
