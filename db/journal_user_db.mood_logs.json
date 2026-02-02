@@ -1,0 +1,32 @@
+[
+    {
+      "_id": "ml1",
+      "mood_label": "happy",
+      "mood_score": 8,
+      "date": "2026-02-01"
+    },
+    {
+      "_id": "ml2",
+      "mood_label": "stressed",
+      "mood_score": 3,
+      "date": "2026-02-02"
+    },
+    {
+      "_id": "ml3",
+      "mood_label": "excited",
+      "mood_score": 9,
+      "date": "2026-02-03"
+    },
+    {
+      "_id": "ml4",
+      "mood_label": "tired",
+      "mood_score": 4,
+      "date": "2026-02-04"
+    },
+    {
+      "_id": "ml5",
+      "mood_label": "calm",
+      "mood_score": 7,
+      "date": "2026-02-05"
+    }
+]

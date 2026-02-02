@@ -1,0 +1,14 @@
+[
+    {
+      "_id": "auth1",
+      "username": "admin_employee",
+      "password": "hashed_password_123",
+      "role": "employee"
+    },
+    {
+      "_id": "auth2",
+      "username": "normal_user",
+      "password": "hashed_password_456",
+      "role": "user"
+    }
+  ]

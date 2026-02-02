@@ -1,0 +1,30 @@
+[
+    {
+      "_id": "us1",
+      "user_id": "u1",
+      "entries_count": 2,
+      "avg_mood": 5.5,
+      "last_entry_date": "2026-02-02"
+    },
+    {
+      "_id": "us2",
+      "user_id": "u2",
+      "entries_count": 1,
+      "avg_mood": 9,
+      "last_entry_date": "2026-02-03"
+    },
+    {
+      "_id": "us3",
+      "user_id": "u3",
+      "entries_count": 1,
+      "avg_mood": 4,
+      "last_entry_date": "2026-02-04"
+    },
+    {
+      "_id": "us4",
+      "user_id": "u4",
+      "entries_count": 0,
+      "avg_mood": null,
+      "last_entry_date": null
+    }
+]
