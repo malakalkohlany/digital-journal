@@ -1,20 +1,35 @@
+# ======================= app.py =======================
 from flask import Flask, render_template, request, redirect, url_for, session
-import dashboard_queries as db_queries
 from pymongo import MongoClient
 from datetime import datetime
 from bson.objectid import ObjectId
+import dashboard_queries as db_queries
 
-client = MongoClient("mongodb://localhost:27017/")
-admin_analytics_db = client["admin_analytics_db"]
-journal_user_db = client["journal_user_db"]
-auth_users = admin_analytics_db["auth_users"] 
-
-# Initialize Flask app with the correct name variable
+# ---------------- INITIALIZATION ----------------
 app = Flask(__name__)
 app.secret_key = "mononote_secret_key"
 
-#--------------------------------
-#------------ Login -------------
+# ---------------- DATABASE CONNECTION ----------------
+client = MongoClient("mongodb://localhost:27017/")
+admin_analytics_db = client["admin_analytics_db"]
+journal_user_db = client["journal_user_db"]
+auth_users = admin_analytics_db["auth_users"]
+
+# ---------------- COLLECTION CONFIGURATION ----------------
+USER_COLLECTIONS = ["journal_entries", "mood_logs"]
+ADMIN_COLLECTIONS = ["usage_stats", "app_users"]
+
+USER_FIELDS = {
+    "journal_entries": ["title", "content", "mood", "mood_score", "created_at"],
+    "mood_logs": ["mood", "mood_score", "created_at"],
+}
+
+ADMIN_FIELDS = {
+    "usage_stats": ["user_id", "entries_count", "avg_mood"],
+    "app_users": ["user_id", "last_active", "status"],
+}
+
+# ---------------- AUTHENTICATION ROUTES ----------------
 @app.route("/", methods=["GET", "POST"])
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -23,92 +38,95 @@ def login():
         password = request.form.get("password")
         
         user = auth_users.find_one({"username": username, "password": password})
+        
         if user:
-            session["user_id"] = str(user["_id"])
-            session["role"] = user.get("role")
+            session["auth_id"] = user["_id"]
+            session["role"] = user["role"]
+            session["app_uid"] = user.get("app_uid")
             return redirect(url_for("overview"))
+        
         return render_template("login.html", error="Invalid credentials")
+    
     return render_template("login.html")
 
-#--------------------------------
-#------------ Logout ------------
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("login"))
 
-#--------------------------------
-#---------- Overview ------------
-@app.route("/overview")
-def overview():
-    if "user_id" not in session:
-        return redirect(url_for("login"))
+# ---------------- PROTECTED ROUTES ----------------
+def login_required(f):
+    def wrapper(*args, **kwargs):
+        if "role" not in session:
+            return redirect(url_for("login"))
+        return f(*args, **kwargs)
+    wrapper.__name__ = f.__name__
+    return wrapper
 
+# ---------------- OVERVIEW PAGE ----------------
+@app.route("/overview")
+@login_required
+def overview():
     role = session["role"]
-    u_id = session["user_id"]
+    u_id = session.get("app_uid")
     summary_cards = []
     charts = []
-
+    
     if role == "employee":
-        # Admin metrics using dashboard.py queries
         summary_cards = [
             {"title": "Total Users", "value": db_queries.get_total_users()},
-            {"title": "Active Users", "value": db_queries.get_active_users()}
+            {"title": "Active Users", "value": db_queries.get_active_users()},
         ]
         charts = [{"title": "Entries per User", "placeholder": "Admin_Chart_Data"}]
     else:
-        # Regular user metrics
         summary_cards = [
             {"title": "Total Entries", "value": db_queries.get_total_entries(u_id)},
             {"title": "Average Mood", "value": round(db_queries.get_average_mood(u_id), 2)},
-            {"title": "Weekly Activity", "value": db_queries.get_weekly_entries(u_id)}
+            {"title": "Weekly Activity", "value": db_queries.get_weekly_entries(u_id)},
         ]
         charts = [{"title": "Mood History", "placeholder": "User_Chart_Data"}]
-
-    return render_template("overview.html", summary_cards=summary_cards, charts=charts)
-
-#--------------------------------
-#--------- Management -----------
-# -------------------- MANAGEMENT --------------------
-@app.route("/management")
-def management():
-    if "user_id" not in session:
-        return redirect(url_for("login"))
     
+    return render_template("overview.html", 
+                          summary_cards=summary_cards, 
+                          charts=charts)
+
+# ---------------- MANAGEMENT PAGE ----------------
+@app.route("/management")
+@login_required
+def management():
     role = session["role"]
-
+    
     if role == "employee":
-        headers = ["username", "role"]
-        documents = list(auth_users.find({}, {"password": 0}))  # hide passwords
-        collection_name = "User Management"
-
+        db = admin_analytics_db
+        collections = ADMIN_COLLECTIONS
+        fields_map = ADMIN_FIELDS
+        query_filter = {}
     else:
-        headers = ["title", "content", "created_at"]
-        journal_entries = journal_user_db["journal_entries"]
+        db = journal_user_db
+        collections = USER_COLLECTIONS
+        fields_map = USER_FIELDS
+        query_filter = {"user_id": session.get("app_uid")}
+    
+    tables = {}
+    for collection_name in collections:
+        collection = db[collection_name]
+        documents = list(collection.find(query_filter))
+        
+        allowed_fields = fields_map.get(collection_name, [])
+        filtered_docs = []
+        
+        for doc in documents:
+            filtered_doc = {"_id": str(doc.get("_id"))}
+            for field in allowed_fields:
+                if field in doc:
+                    filtered_doc[field] = doc[field]
+            filtered_docs.append(filtered_doc)
+        
+        tables[collection_name] = filtered_docs
+    
+    return render_template("management.html", role=role, tables=tables)
 
-        query_user_id = session["user_id"]  # ObjectId if fixed login
-        documents = list(journal_entries.find({"user_id": query_user_id}))
-        collection_name = "My Journal"
-
-    for doc in documents:
-        doc["_id"] = str(doc["_id"])
-        for key in doc:
-            if isinstance(doc[key], datetime):
-                doc[key] = doc[key].strftime("%Y-%m-%d %H:%M")
-
-    print(f"[DEBUG] Role={role}, Docs={len(documents)}")
-
-    return render_template(
-        "management.html",
-        role=role,
-        headers=headers,
-        documents=documents,
-        collection_name=collection_name
-    )
-
-
-#--------------------------------
-#---------- Create db -----------
+# ---------------- DATABASE OPERATIONS ----------------
 @app.route("/create_db", methods=["POST"])
 def create_db():
     if session.get("role") == "employee":
@@ -116,12 +134,40 @@ def create_db():
         client[new_db_name]["init_col"].insert_one({"created_at": datetime.now()})
     return redirect(url_for("management"))
 
-#--------------------------------
-#---------- Indexes ------------
-db_queries.create_indexes()
+@app.route("/save_document", methods=["POST"])
+def save_document():
+    collection_name = request.form.get("collection")
+    doc_id = request.form.get("doc_id")
+    
+    db = journal_user_db if session.get("role") != "employee" else admin_analytics_db
+    collection = db[collection_name]
+    
+    document = {}
+    for key in request.form:
+        if key not in ["collection", "doc_id"]:
+            document[key] = request.form[key]
+    
+    if doc_id:
+        collection.update_one({"_id": doc_id}, {"$set": document})
+    else:
+        new_id = f"{collection_name[:2]}{collection.count_documents({}) + 1}"
+        document["_id"] = new_id
+        collection.insert_one(document)
+    
+    return redirect(url_for("management"))
 
-#--------------------------------
-#---------- Run App ------------
+@app.route("/delete_document", methods=["POST"])
+def delete_document():
+    collection_name = request.form.get("collection")
+    doc_id = request.form.get("doc_id")
+    
+    db = journal_user_db if session.get("role") != "employee" else admin_analytics_db
+    collection = db[collection_name]
+    collection.delete_one({"_id": doc_id})
+    
+    return redirect(url_for("management"))
+
+# ---------------- APPLICATION STARTUP ----------------
 if __name__ == "__main__":
+    db_queries.create_indexes()
     app.run(debug=True)
-

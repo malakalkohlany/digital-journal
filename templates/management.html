@@ -4,53 +4,79 @@
 {% block page_title %}Management{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h2>{{ collection_name }}</h2>
-    <p>Role: {{ role }}</p>
 
-    <div class="controls">
-        {% if role == "employee" %}
-        <form method="POST" action="{{ url_for('create_db') }}" style="display:inline-block;">
-            <input type="text" name="db_name" placeholder="Database Name" required>
-            <button type="submit">Create Database</button>
-        </form>
-        {% endif %}
+{% for collection_name, docs in tables.items() %}
 
-        <form method="GET" action="/add_doc" style="display:inline-block;">
-            <button type="submit">Add Document</button>
-        </form>
-    </div>
+<section class="management-section">
+    <h2 id="{{ collection_name }}">{{ collection_name.replace("_", " ").title() }}</h2>
 
-    {% if documents %}
     <div class="table-container">
         <table class="management-table">
+
             <thead>
                 <tr>
-                    <th>_id</th>
-                    {% for key in headers %}
-                        <th>{{ key }}</th>
-                    {% endfor %}
-                    <th>Actions</th>
+                    {% if docs and docs[0] %}
+                        {% for key in docs[0].keys() %}
+                            <th>{{ key.replace("_", " ").title() }}</th>
+                        {% endfor %}
+                        <th>Actions</th>
+                    {% endif %}
                 </tr>
             </thead>
+
             <tbody>
-                {% for doc in documents %}
+                {% for doc in docs %}
                 <tr>
-                    <td>{{ doc['_id'] }}</td>
-                    {% for key in headers %}
-                        <td>{{ doc.get(key, "") }}</td>
+                    {% for value in doc.values() %}
+                        <td>{{ value }}</td>
                     {% endfor %}
+
+                    <!-- ACTIONS COLUMN -->
                     <td class="actions">
-                        <button class="icon-btn edit-btn" onclick="openForm('orders')">✏️</button>
-                        <button class="icon-btn delete-btn">🗑️</button>
+<button class="icon-btn edit-btn"
+onclick='openForm("{{ collection_name }}", {{ doc | tojson }})'>✏️</button>
+
+
+                        <form method="POST"
+                              action="{{ url_for('delete_document') }}"
+                              style="display:inline;">
+                            <input type="hidden" name="collection" value="{{ collection_name }}">
+                            <input type="hidden" name="doc_id" value="{{ doc['_id'] }}">
+                            <button class="icon-btn delete-btn" type="submit">🗑️</button>
+                        </form>
                     </td>
                 </tr>
                 {% endfor %}
             </tbody>
+
         </table>
     </div>
-    {% else %}
-        <p>No documents found in {{ collection_name }}.</p>
-    {% endif %}
+
+    <!-- ADD BUTTON -->
+    <div class="add-btn-wrapper">
+        <button class="add-btn" onclick="openForm('{{ collection_name }}')">
+            ➕ Add {{ collection_name.replace("_", " ").title() }}
+        </button>
+    </div>
+
+</section>
+
+<hr>
+
+{% endfor %}
+
+<!-- Single Form Overlay -->
+<div class="form-overlay hidden" id="dynamic-form-overlay">
+    <form class="management-form" method="POST" action="{{ url_for('save_document') }}">
+        <h3 id="form-title">Add / Update</h3>
+        <input type="hidden" name="collection" id="form-collection">
+        <input type="hidden" name="doc_id" id="form-doc-id">
+        <div id="form-fields"></div>
+        <div class="form-actions">
+            <button type="submit" class="save-btn">Save</button>
+            <button type="button" class="cancel-btn" onclick="closeForm()">Cancel</button>
+        </div>
+    </form>
 </div>
+
 {% endblock %}

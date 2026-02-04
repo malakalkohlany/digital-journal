@@ -415,3 +415,12 @@ hr {
     color: #854565;
     font-size: 13px;
 }
+.form-input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background-color: #232323;
+    color: #ddd;
+    width: 100%;
+    box-sizing: border-box;
+}
