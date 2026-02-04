@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session
 import dashboard_queries as db_queries
 from pymongo import MongoClient
 from datetime import datetime
+from bson.objectid import ObjectId
 
 client = MongoClient("mongodb://localhost:27017/")
 admin_analytics_db = client["admin_analytics_db"]
@@ -68,25 +69,43 @@ def overview():
 
 #--------------------------------
 #--------- Management -----------
+# -------------------- MANAGEMENT --------------------
 @app.route("/management")
 def management():
     if "user_id" not in session:
         return redirect(url_for("login"))
     
     role = session["role"]
-    # Select DB based on filename logic in sources
+
     if role == "employee":
         headers = ["username", "role"]
-        documents = list(auth_users.find())
+        documents = list(auth_users.find({}, {"password": 0}))  # hide passwords
         collection_name = "User Management"
+
     else:
         headers = ["title", "content", "created_at"]
         journal_entries = journal_user_db["journal_entries"]
-        documents = list(journal_entries.find({"user_id": session["user_id"]}))
+
+        query_user_id = session["user_id"]  # ObjectId if fixed login
+        documents = list(journal_entries.find({"user_id": query_user_id}))
         collection_name = "My Journal"
 
-    return render_template("management.html", role=role, headers=headers, 
-                           documents=documents, collection_name=collection_name)
+    for doc in documents:
+        doc["_id"] = str(doc["_id"])
+        for key in doc:
+            if isinstance(doc[key], datetime):
+                doc[key] = doc[key].strftime("%Y-%m-%d %H:%M")
+
+    print(f"[DEBUG] Role={role}, Docs={len(documents)}")
+
+    return render_template(
+        "management.html",
+        role=role,
+        headers=headers,
+        documents=documents,
+        collection_name=collection_name
+    )
+
 
 #--------------------------------
 #---------- Create db -----------
@@ -105,3 +124,4 @@ db_queries.create_indexes()
 #---------- Run App ------------
 if __name__ == "__main__":
     app.run(debug=True)
+

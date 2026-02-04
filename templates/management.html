@@ -1,46 +1,56 @@
 {% extends "base.html" %}
 
 {% block title %}Management{% endblock %}
+{% block page_title %}Management{% endblock %}
 
 {% block content %}
-
 <div class="container">
-    <h2>Management</h2>
+    <h2>{{ collection_name }}</h2>
     <p>Role: {{ role }}</p>
 
     <div class="controls">
         {% if role == "employee" %}
-            <button onclick="location.href='/create-db'">Create Database</button>
+        <form method="POST" action="{{ url_for('create_db') }}" style="display:inline-block;">
+            <input type="text" name="db_name" placeholder="Database Name" required>
+            <button type="submit">Create Database</button>
+        </form>
         {% endif %}
-        <button onclick="location.href='/add-doc'">Add Document</button>
+
+        <form method="GET" action="/add_doc" style="display:inline-block;">
+            <button type="submit">Add Document</button>
+        </form>
     </div>
 
-    <h3>{{ collection_name }}</h3>
-
-    <table>
-        <thead>
-            <tr>
-                {% for key in headers %}
-                    <th>{{ key }}</th>
+    {% if documents %}
+    <div class="table-container">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>_id</th>
+                    {% for key in headers %}
+                        <th>{{ key }}</th>
+                    {% endfor %}
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in documents %}
+                <tr>
+                    <td>{{ doc['_id'] }}</td>
+                    {% for key in headers %}
+                        <td>{{ doc.get(key, "") }}</td>
+                    {% endfor %}
+                    <td class="actions">
+                        <button class="icon-btn edit-btn" onclick="openForm('orders')">✏️</button>
+                        <button class="icon-btn delete-btn">🗑️</button>
+                    </td>
+                </tr>
                 {% endfor %}
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for doc in documents %}
-            <tr>
-                {% for key in headers %}
-                    <td>{{ doc[key] }}</td>
-                {% endfor %}
-                <td>
-                    <a href="/edit/{{ doc['_id'] }}">Edit</a> |
-                    <a href="/delete/{{ doc['_id'] }}">Delete</a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No documents found in {{ collection_name }}.</p>
+    {% endif %}
 </div>
-
 {% endblock %}
