@@ -4,6 +4,81 @@
 {% block page_title %}Management{% endblock %}
 
 {% block content %}
+<!-- ================= EMPLOYEE ONLY: CREATE DATABASE ================= -->
+{% if role == "employee" %}
+<div class="admin-controls">
+    <div class="admin-section">
+        <h2>Database Administration</h2>
+        
+        <!-- Toggle Button -->
+        <div class="toggle-section">
+            <button class="toggle-db-btn" onclick="toggleDbForm()">
+                <span class="toggle-icon">▶</span>
+                Create New Database
+            </button>
+        </div>
+        
+        <!-- Database Form (initially hidden) -->
+        <div id="dbFormContainer" class="db-form-container hidden">
+            <div class="admin-actions">
+                <form method="POST" action="{{ url_for('create_db') }}" class="create-db-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="db_name">
+                                <span class="label-text">Database Name</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" 
+                                   id="db_name" 
+                                   name="db_name" 
+                                   placeholder="e.g., analytics_db" 
+                                   required
+                                   pattern="[a-zA-Z0-9_]+"
+                                   title="Only letters, numbers, and underscores allowed"
+                                   class="form-input">
+                            <small class="form-hint">Required. No spaces or special characters.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="collection_name">
+                                <span class="label-text">Initial Collection</span>
+                            </label>
+                            <input type="text" 
+                                   id="collection_name" 
+                                   name="collection_name" 
+                                   placeholder="e.g., users, logs, data" 
+                                   pattern="[a-zA-Z0-9_]+"
+                                   title="Only letters, numbers, and underscores allowed"
+                                   value="init_col"
+                                   class="form-input">
+                            <small class="form-hint">Optional. Default is 'init_col'</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-preview">
+                        <div class="preview-label">Preview:</div>
+                        <code class="preview-text" id="dbPreview">
+                            mongodb://localhost:27017/<span id="dbNamePreview">database_name</span>/<span id="collectionPreview">collection_name</span>
+                        </code>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="create-db-btn">
+                            🗃️ Create Database & Collection
+                        </button>
+                        <button type="button" class="cancel-btn" onclick="toggleDbForm()">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <hr class="admin-divider">
+</div>
+{% endif %}
+
 {% for collection_name, docs in tables.items() %}
 
 <section class="management-section">

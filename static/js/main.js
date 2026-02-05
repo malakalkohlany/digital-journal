@@ -65,3 +65,55 @@ function closeForm() {
     const overlay = document.getElementById("dynamic-form-overlay");
     overlay.classList.add("hidden");
 }
+
+function toggleDbForm() {
+    const formContainer = document.getElementById('dbFormContainer');
+    const toggleBtn = document.querySelector('.toggle-db-btn');
+    const toggleIcon = document.querySelector('.toggle-icon');
+    
+    formContainer.classList.toggle('hidden');
+    
+    if (formContainer.classList.contains('hidden')) {
+        toggleIcon.textContent = '▶';
+        toggleBtn.innerHTML = '<span class="toggle-icon">▶</span> Create New Database';
+    } else {
+        toggleIcon.textContent = '▼';
+        toggleBtn.innerHTML = '<span class="toggle-icon">▼</span> Hide Form';
+        // Focus on first input
+        document.getElementById('db_name').focus();
+    }
+}
+
+// Live preview update
+document.addEventListener('DOMContentLoaded', function() {
+    const dbNameInput = document.getElementById('db_name');
+    const collectionInput = document.getElementById('collection_name');
+    const dbNamePreview = document.getElementById('dbNamePreview');
+    const collectionPreview = document.getElementById('collectionPreview');
+    
+    function updatePreview() {
+        const dbName = dbNameInput.value || 'database_name';
+        const collectionName = collectionInput.value || 'collection_name';
+        
+        dbNamePreview.textContent = dbName;
+        collectionPreview.textContent = collectionName;
+    }
+    
+    dbNameInput.addEventListener('input', updatePreview);
+    collectionInput.addEventListener('input', updatePreview);
+    
+    // Initialize preview
+    updatePreview();
+});
+
+// Close form when clicking outside
+document.addEventListener('click', function(event) {
+    const formContainer = document.getElementById('dbFormContainer');
+    const toggleBtn = document.querySelector('.toggle-db-btn');
+    
+    if (!formContainer.contains(event.target) && 
+        !toggleBtn.contains(event.target) &&
+        !formContainer.classList.contains('hidden')) {
+        toggleDbForm();
+    }
+});

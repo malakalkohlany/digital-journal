@@ -1,5 +1,5 @@
 # ======================= app.py =======================
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, flash, render_template, request, redirect, url_for, session
 from pymongo import MongoClient
 from datetime import datetime
 from bson.objectid import ObjectId
@@ -199,7 +199,20 @@ def management():
 def create_db():
     if session.get("role") == "employee":
         new_db_name = request.form.get("db_name")
-        client[new_db_name]["init_col"].insert_one({"created_at": datetime.now()})
+        collection_name = request.form.get("collection_name", "init_col")  # Default or custom
+        
+        if new_db_name:
+            try:
+                # Create database with specified collection
+                client[new_db_name][collection_name].insert_one({
+                    "created_at": datetime.now(),
+                    "created_by": session.get("username", "admin"),
+                    "type": "initialization_record",
+                    "status": "active"
+                })
+                flash(f"Database '{new_db_name}' with collection '{collection_name}' created successfully!", "success")
+            except Exception as e:
+                flash(f"Error creating database: {str(e)}", "error")
     return redirect(url_for("management"))
 
 @app.route("/save_document", methods=["POST"])
