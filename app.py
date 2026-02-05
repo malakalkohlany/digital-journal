@@ -43,7 +43,6 @@ def login():
             session["auth_id"] = user["_id"]
             session["role"] = user["role"]
             session["app_uid"] = "u1"
-            print(f"DEBUG: User {username} logged in. Using app_uid: u1 (all entries)")
             return redirect(url_for("overview"))
         
         return render_template("login.html", error="Invalid credentials")

@@ -89,6 +89,92 @@ body {
     font-weight: 600;
 }
 
+/* ---------- Navbar Right Section ---------- */
+.navbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+/* Logout button */
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: rgba(153, 98, 153, 0.1);
+    color: #8db99a;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid rgba(153, 98, 153, 0.3);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: rgba(153, 98, 153, 0.2);
+    color: #996299;
+    border-color: #996299;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(153, 98, 153, 0.2);
+}
+
+/* Logout icon image */
+.logout-icon {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0.8) sepia(1) hue-rotate(280deg) saturate(2); /* Purple tint */
+    transition: filter 0.3s ease;
+}
+
+.logout-btn:hover .logout-icon {
+    filter: brightness(1) sepia(1) hue-rotate(280deg) saturate(3); /* Brighter purple on hover */
+}
+
+.logout-text {
+    font-size: 14px;
+}
+
+/* Icon-only version for mobile */
+@media (max-width: 768px) {
+    .logout-text {
+        display: none;
+    }
+    
+    .logout-btn {
+        padding: 10px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+    }
+    
+    .logout-icon {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+    }
+}
+
+/* Alternative: Simple icon without text */
+.logout-btn.icon-only {
+    padding: 10px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+}
+
+.logout-btn.icon-only .logout-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.logout-btn.icon-only:hover {
+    background-color: rgba(153, 98, 153, 0.25);
+}
+
 /* ---------- Main Content ---------- */
 .main-content {
     margin-left: 220px;

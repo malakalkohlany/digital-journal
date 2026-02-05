@@ -31,6 +31,16 @@
 <!-- Top Navbar -->
 <div class="topnav">
     <span class="page-title">{% block page_title %}{% endblock %}</span>
+    <!-- Logout button on the right -->
+    <div class="navbar-right">
+        {% if session.get('role') %}
+        <a href="{{ url_for('logout') }}" class="logout-btn" title="Logout">
+            <img src="{{ url_for('static', filename='images/logout.png') }}" 
+                 alt="Logout" class="logout-icon">
+            <span class="logout-text">Logout</span>
+        </a>
+        {% endif %}
+    </div>
 </div>
 
 <!-- Main Content -->
