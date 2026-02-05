@@ -40,7 +40,6 @@ def get_entries_per_user():
     pipeline = [{"$group": {"_id": "$user_id", "entries_count": {"$sum": 1}}}]
     return list(journal_entries.aggregate(pipeline))
 
-# Add to dashboard_queries.py
 def get_mood_history(user_id, days=7):
     """Get mood scores for the last N days"""
     pipeline = [

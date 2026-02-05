@@ -128,6 +128,22 @@ def overview():
                           summary_cards=summary_cards, 
                           chart_data=chart_data)
 
+
+#----------------- My journal --------------------
+@app.route("/my_journal")
+@login_required
+def my_journal():
+    if session["role"] != "user":
+        return redirect(url_for("overview"))
+    
+    user_id = session.get("app_uid")
+    entries = list(journal_user_db["journal_entries"].find({"user_id": user_id}).sort("created_at", -1))
+    
+    for entry in entries:
+        entry["_id"] = str(entry["_id"])
+    
+    return render_template("my_journal.html", entries=entries)
+
 # ---------------- MANAGEMENT PAGE ----------------
 @app.route("/management")
 @login_required

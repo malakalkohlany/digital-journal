@@ -21,9 +21,10 @@
 
     <ul class="sidebar-list">
     <li><a href="{{ url_for('overview') }}">Overview</a></li>
-    <li>
-        <a href="{{ url_for('management') }}" class="sidebar-parent">Management</a>
-    </li>
+    <li><a href="{{ url_for('management') }}" class="sidebar-parent">Management</a></li>
+    {% if session.get('role') == 'user' %}
+        <li><a href="{{ url_for('my_journal') }}" class="sidebar-parent">My Journal</a></li>
+        {% endif %}
 </ul>
 
 </div>
