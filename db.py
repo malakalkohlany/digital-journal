@@ -11,8 +11,8 @@ data_folder = 'db'
 databases = ["journal_user_db", "admin_db"]
 
 # (اختياري) مسح القواعد القديمة لضمان عدم التكرار
-for db_name in databases:
-    client.drop_database(db_name)
+# for db_name in databases:
+#     client.drop_database(db_name)
 
 for filename in os.listdir(data_folder):
     if filename.endswith('.json'):
