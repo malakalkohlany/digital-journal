@@ -123,14 +123,14 @@ body {
     box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 -3px 5px rgba(255,255,255,0.08);
 }
 
-.card-label {
-    font-size: 14px;
+.card h3 {
+    font-size: 19px;
     color: #8db99a;
     margin-bottom: 8px;
 }
 
-.card-number {
-    font-size: 25px;
+.card p {
+    font-size: 48px;
     font-weight: 700;
     color: #996299;
     margin: 0;
@@ -147,15 +147,65 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 32px;
+    margin-top: 40px;
+    width: 100%;
+    justify-content: center;
 }
 
 .chart-container {
-    flex: 1 1 400px;
-    padding: 16px;
-    border-radius: 10px;
+    flex: 1 1 calc(50% - 32px);
+    min-width: 500px;
+    max-width: 600px;
+    padding: 24px;
+    border-radius: 12px;
     background-color: #2b2b2b;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    box-sizing: border-box;
+    margin-bottom: 32px;
+    position: relative; /* Important for canvas positioning */
+    overflow: hidden; /* Prevents canvas from spilling out */
 }
 
+.chart-container h4 {
+    color: #996299;
+    margin-bottom: 20px;
+    font-size: 20px;
+    text-align: center;
+    flex-shrink: 0;
+    z-index: 1; /* Ensure title stays above canvas */
+    position: relative;
+}
+
+.chart-wrapper {
+    flex-grow: 1;
+    position: relative; /* Key for canvas positioning */
+    width: 100%;
+    height: calc(100% - 40px); /* Account for title height */
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    position: absolute; /* Fix positioning */
+    top: 0;
+    left: 0;
+}
+
+/* Update your JavaScript to use the wrapper */
+.chart-container {
+    padding: 24px;
+    border-radius: 12px;
+    background-color: #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
 /* ---------- Tables ---------- */
 .table-container {
     margin-top: 20px;

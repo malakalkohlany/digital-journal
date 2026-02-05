@@ -70,25 +70,63 @@ def overview():
     role = session["role"]
     u_id = session.get("app_uid")
     summary_cards = []
-    charts = []
+    chart_data = []
     
     if role == "employee":
         summary_cards = [
             {"title": "Total Users", "value": db_queries.get_total_users()},
             {"title": "Active Users", "value": db_queries.get_active_users()},
         ]
-        charts = [{"title": "Entries per User", "placeholder": "Admin_Chart_Data"}]
+        # Admin gets 2 charts
+        entries_per_user = db_queries.get_entries_per_user()
+        chart_data = [
+            {
+                "id": "chart1",
+                "title": "Entries per User",
+                "type": "bar",
+                "labels": [f"User {i+1}" for i in range(min(7, len(entries_per_user)))],
+                "data": [entry["entries_count"] for entry in entries_per_user[:7]],
+                "color": "#996299"  # Purple
+            },
+            {
+                "id": "chart2", 
+                "title": "User Activity Trend",
+                "type": "line",
+                "labels": ["Week 1", "Week 2", "Week 3", "Week 4"],
+                "data": [45, 52, 48, 60],  # Example data
+                "color": "#8db99a"  # Green
+            }
+        ]
     else:
         summary_cards = [
             {"title": "Total Entries", "value": db_queries.get_total_entries(u_id)},
             {"title": "Average Mood", "value": round(db_queries.get_average_mood(u_id), 2)},
             {"title": "Weekly Activity", "value": db_queries.get_weekly_entries(u_id)},
         ]
-        charts = [{"title": "Mood History", "placeholder": "User_Chart_Data"}]
+        # User gets 2 charts
+        chart_data = [
+            {
+                "id": "chart1",
+                "title": "Mood History",
+                "type": "line",
+                "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                "data": [6, 7, 5, 8, 6, 9, 7],
+                "color": "#8db99a"  # Green
+            },
+            {
+                "id": "chart2",
+                "title": "Entries by Type",
+                "type": "doughnut",
+                "labels": ["Work", "Personal", "Goals", "Reflections"],
+                "data": [30, 25, 20, 25],
+                "color": "#996299"  # Purple
+            }
+        ]
     
+    print("Chart data being sent:", chart_data)  # Debug print
     return render_template("overview.html", 
                           summary_cards=summary_cards, 
-                          charts=charts)
+                          chart_data=chart_data)
 
 # ---------------- MANAGEMENT PAGE ----------------
 @app.route("/management")

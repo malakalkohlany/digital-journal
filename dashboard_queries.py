@@ -42,6 +42,25 @@ def get_entries_per_user():
     pipeline = [{"$group": {"_id": "$user_id", "entries_count": {"$sum": 1}}}]
     return list(journal_entries.aggregate(pipeline))
 
+# Add to dashboard_queries.py
+def get_mood_history(user_id, days=7):
+    """Get mood scores for the last N days"""
+    pipeline = [
+        {"$match": {"user_id": user_id}},
+        {"$sort": {"created_at": -1}},
+        {"$limit": days},
+        {"$project": {"mood_score": 1, "created_at": 1}}
+    ]
+    return list(journal_entries.aggregate(pipeline))
+
+def get_entries_by_category(user_id):
+    """Get entries grouped by category/tags"""
+    pipeline = [
+        {"$match": {"user_id": user_id}},
+        {"$group": {"_id": "$category", "count": {"$sum": 1}}}
+    ]
+    return list(journal_entries.aggregate(pipeline))
+
 # ---------------- INDEX CREATION ----------------
 def create_indexes():
     journal_entries.create_index([("user_id", 1)])

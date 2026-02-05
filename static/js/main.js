@@ -10,12 +10,10 @@ function openForm(collection, doc = null) {
         return;
     }
 
-    // Reset form
     formFields.innerHTML = "";
     formCollection.value = collection;
     formDocId.value = "";
 
-    /* ================= EDIT MODE ================= */
     if (doc) {
         title.innerText = "Edit Document";
         formDocId.value = doc._id || "";
@@ -34,21 +32,16 @@ function openForm(collection, doc = null) {
             formFields.appendChild(label);
             formFields.appendChild(input);
         }
-
-    /* ================= ADD MODE ================= */
     } else {
         title.innerText = "Add Document";
 
-        /* find the section by heading id */
         const header = document.getElementById(collection);
         const section = header.closest(".management-section");
         const table = section.querySelector("table");
         const headers = table.querySelectorAll("th");
 
         headers.forEach(th => {
-            const field = th.innerText
-                .toLowerCase()
-                .replaceAll(" ", "_");
+            const field = th.innerText.toLowerCase().replaceAll(" ", "_");
 
             if (field === "actions" || field === "_id") return;
 

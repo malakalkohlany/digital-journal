@@ -7,6 +7,8 @@
 
     <!-- Flask static CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load Chart.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -36,7 +38,10 @@
     {% block content %}{% endblock %}
 </div>
 
+{% block extra_js %}{% endblock %}
+
 <!-- Flask static JS -->
+<script src="{{ url_for('static', filename='js/chart.umd.js') }}"></script>
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
