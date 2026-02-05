@@ -13,21 +13,19 @@ mood_logs = journal_user_db["mood_logs"]
 app_users = admin_analytics_db["app_users"]
 
 # ---------------- USER QUERIES ----------------
-def get_total_entries(user_id):
-    return journal_entries.count_documents({"user_id": user_id})
+def get_total_entries():
+    return journal_entries.count_documents({})
 
-def get_average_mood(user_id):
+def get_average_mood():
     pipeline = [
-        {"$match": {"user_id": user_id}},
         {"$group": {"_id": None, "avg_mood": {"$avg": "$mood_score"}}},
     ]
     result = list(journal_entries.aggregate(pipeline))
     return result[0].get("avg_mood", 0) if result else 0
 
-def get_weekly_entries(user_id):
+def get_weekly_entries():
     start_of_week = datetime.now() - timedelta(days=7)
     return journal_entries.count_documents({
-        "user_id": user_id,
         "created_at": {"$gte": start_of_week},
     })
 

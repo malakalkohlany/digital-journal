@@ -1,32 +1,122 @@
 [
-    {
-      "_id": "ml1",
-      "mood_label": "happy",
-      "mood_score": 8,
-      "date": "2026-02-01"
-    },
-    {
-      "_id": "ml2",
-      "mood_label": "stressed",
-      "mood_score": 3,
-      "date": "2026-02-02"
-    },
-    {
-      "_id": "ml3",
-      "mood_label": "excited",
-      "mood_score": 9,
-      "date": "2026-02-03"
-    },
-    {
-      "_id": "ml4",
-      "mood_label": "tired",
-      "mood_score": 4,
-      "date": "2026-02-04"
-    },
-    {
-      "_id": "ml5",
-      "mood_label": "calm",
-      "mood_score": 7,
-      "date": "2026-02-05"
-    }
+  {
+    "_id": "ml1",
+    "mood_label": "happy",
+    "mood_score": 8,
+    "date": "2026-02-01"
+  },
+  {
+    "_id": "ml2",
+    "mood_label": "stressed",
+    "mood_score": 3,
+    "date": "2026-02-02"
+  },
+  {
+    "_id": "ml3",
+    "mood_label": "excited",
+    "mood_score": 9,
+    "date": "2026-02-03"
+  },
+  {
+    "_id": "ml4",
+    "mood_label": "tired",
+    "mood_score": 4,
+    "date": "2026-02-04"
+  },
+  {
+    "_id": "ml5",
+    "mood_label": "calm",
+    "mood_score": 7,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml6",
+    "mood_label": "accomplished",
+    "mood_score": 8,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml7",
+    "mood_label": "sad",
+    "mood_score": 3,
+    "date": "2026-01-31"
+  },
+  {
+    "_id": "ml8",
+    "mood_label": "hopeful",
+    "mood_score": 8,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml9",
+    "mood_label": "energetic",
+    "mood_score": 9,
+    "date": "2026-02-03"
+  },
+  {
+    "_id": "ml10",
+    "mood_label": "inspired",
+    "mood_score": 9,
+    "date": "2026-02-04"
+  },
+  {
+    "_id": "ml11",
+    "mood_label": "cozy",
+    "mood_score": 8,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml12",
+    "mood_label": "proud",
+    "mood_score": 9,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml13",
+    "mood_label": "unwell",
+    "mood_score": 3,
+    "date": "2026-02-04"
+  },
+  {
+    "_id": "ml14",
+    "mood_label": "loved",
+    "mood_score": 10,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml15",
+    "mood_label": "anxious",
+    "mood_score": 4,
+    "date": "2026-02-03"
+  },
+  {
+    "_id": "ml16",
+    "mood_label": "motivated",
+    "mood_score": 7,
+    "date": "2026-02-04"
+  },
+  {
+    "_id": "ml17",
+    "mood_label": "upset",
+    "mood_score": 3,
+    "date": "2026-02-02"
+  },
+  {
+    "_id": "ml18",
+    "mood_label": "peaceful",
+    "mood_score": 8,
+    "date": "2026-02-03"
+  },
+  {
+    "_id": "ml19",
+    "mood_label": "frustrated",
+    "mood_score": 4,
+    "date": "2026-02-05"
+  },
+  {
+    "_id": "ml20",
+    "mood_label": "grateful",
+    "mood_score": 8,
+    "date": "2026-02-02"
+  }
 ]

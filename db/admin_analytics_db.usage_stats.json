@@ -1,30 +1,142 @@
 [
-    {
-      "_id": "us1",
-      "user_id": "u1",
-      "entries_count": 2,
-      "avg_mood": 5.5,
-      "last_entry_date": "2026-02-02"
-    },
-    {
-      "_id": "us2",
-      "user_id": "u2",
-      "entries_count": 1,
-      "avg_mood": 9,
-      "last_entry_date": "2026-02-03"
-    },
-    {
-      "_id": "us3",
-      "user_id": "u3",
-      "entries_count": 1,
-      "avg_mood": 4,
-      "last_entry_date": "2026-02-04"
-    },
-    {
-      "_id": "us4",
-      "user_id": "u4",
-      "entries_count": 0,
-      "avg_mood": null,
-      "last_entry_date": null
-    }
+  {
+    "_id": "us1",
+    "user_id": "u1",
+    "entries_count": 2,
+    "avg_mood": 5.5,
+    "last_entry_date": "2026-02-02"
+  },
+  {
+    "_id": "us2",
+    "user_id": "u2",
+    "entries_count": 1,
+    "avg_mood": 9,
+    "last_entry_date": "2026-02-03"
+  },
+  {
+    "_id": "us3",
+    "user_id": "u3",
+    "entries_count": 1,
+    "avg_mood": 4,
+    "last_entry_date": "2026-02-04"
+  },
+  {
+    "_id": "us4",
+    "user_id": "u4",
+    "entries_count": 0,
+    "avg_mood": null,
+    "last_entry_date": null
+  },
+  {
+    "_id": "us5",
+    "user_id": "u5",
+    "entries_count": 5,
+    "avg_mood": 6.8,
+    "last_entry_date": "2026-02-05"
+  },
+  {
+    "_id": "us6",
+    "user_id": "u6",
+    "entries_count": 3,
+    "avg_mood": 7.3,
+    "last_entry_date": "2026-02-01"
+  },
+  {
+    "_id": "us7",
+    "user_id": "u7",
+    "entries_count": 0,
+    "avg_mood": null,
+    "last_entry_date": null
+  },
+  {
+    "_id": "us8",
+    "user_id": "u8",
+    "entries_count": 7,
+    "avg_mood": 5.9,
+    "last_entry_date": "2026-02-05"
+  },
+  {
+    "_id": "us9",
+    "user_id": "u9",
+    "entries_count": 2,
+    "avg_mood": 4.5,
+    "last_entry_date": "2026-01-31"
+  },
+  {
+    "_id": "us10",
+    "user_id": "u10",
+    "entries_count": 1,
+    "avg_mood": 8,
+    "last_entry_date": "2026-02-05"
+  },
+  {
+    "_id": "us11",
+    "user_id": "u11",
+    "entries_count": 4,
+    "avg_mood": 6.5,
+    "last_entry_date": "2026-02-03"
+  },
+  {
+    "_id": "us12",
+    "user_id": "u12",
+    "entries_count": 0,
+    "avg_mood": null,
+    "last_entry_date": null
+  },
+  {
+    "_id": "us13",
+    "user_id": "u13",
+    "entries_count": 6,
+    "avg_mood": 7.1,
+    "last_entry_date": "2026-02-04"
+  },
+  {
+    "_id": "us14",
+    "user_id": "u14",
+    "entries_count": 2,
+    "avg_mood": 6.5,
+    "last_entry_date": "2026-02-05"
+  },
+  {
+    "_id": "us15",
+    "user_id": "u15",
+    "entries_count": 1,
+    "avg_mood": 5,
+    "last_entry_date": "2026-01-28"
+  },
+  {
+    "_id": "us16",
+    "user_id": "u16",
+    "entries_count": 3,
+    "avg_mood": 8.3,
+    "last_entry_date": "2026-02-05"
+  },
+  {
+    "_id": "us17",
+    "user_id": "u17",
+    "entries_count": 0,
+    "avg_mood": null,
+    "last_entry_date": null
+  },
+  {
+    "_id": "us18",
+    "user_id": "u18",
+    "entries_count": 5,
+    "avg_mood": 5.4,
+    "last_entry_date": "2026-02-04"
+  },
+  {
+    "_id": "us19",
+    "user_id": "u19",
+    "entries_count": 2,
+    "avg_mood": 3.5,
+    "last_entry_date": "2026-01-30"
+  },
+  {
+    "_id": "us20",
+    "user_id": "u20",
+    "entries_count": 4,
+    "avg_mood": 7.7,
+    "last_entry_date": "2026-02-05"
+  }
 ]

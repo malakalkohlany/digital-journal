@@ -99,9 +99,9 @@ def overview():
         ]
     else:
         summary_cards = [
-            {"title": "Total Entries", "value": db_queries.get_total_entries(u_id)},
-            {"title": "Average Mood", "value": round(db_queries.get_average_mood(u_id), 2)},
-            {"title": "Weekly Activity", "value": db_queries.get_weekly_entries(u_id)},
+            {"title": "Total Entries", "value": db_queries.get_total_entries()},
+            {"title": "Average Mood", "value": round(db_queries.get_average_mood(), 2)},
+            {"title": "Weekly Activity", "value": db_queries.get_weekly_entries()},
         ]
         # User gets 2 charts
         chart_data = [

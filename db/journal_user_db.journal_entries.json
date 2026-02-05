@@ -1,42 +1,252 @@
 [
-    {
-      "_id": "je1",
-      "user_id": "u1",
-      "title": "First Day Using the App",
-      "content": "I started journaling today and it feels calming.",
-      "mood": "happy",
-      "mood_score": 8,
-      "created_at": "2026-02-01T09:00:00Z",
-      "last_updated": "2026-02-01T09:00:00Z"
-    },
-    {
-      "_id": "je2",
-      "user_id": "u1",
-      "title": "Stressful Day",
-      "content": "Too much work, feeling overwhelmed.",
-      "mood": "stressed",
-      "mood_score": 3,
-      "created_at": "2026-02-02T18:30:00Z",
-      "last_updated": "2026-02-02T19:00:00Z"
-    },
-    {
-      "_id": "je3",
-      "user_id": "u2",
-      "title": "Good News",
-      "content": "Got accepted into an internship program!",
-      "mood": "excited",
-      "mood_score": 9,
-      "created_at": "2026-02-03T11:00:00Z",
-      "last_updated": "2026-02-03T11:00:00Z"
-    },
-    {
-      "_id": "je4",
-      "user_id": "u3",
-      "title": "Tired",
-      "content": "Long day at uni, very exhausted.",
-      "mood": "tired",
-      "mood_score": 4,
-      "created_at": "2026-02-04T22:10:00Z",
-      "last_updated": "2026-02-04T22:10:00Z"
-    }
-  ]
+  {
+    "_id": "je1",
+    "user_id": "u1",
+    "title": "First Day Using the App",
+    "content": "I started journaling today and it feels calming.",
+    "mood": "happy",
+    "mood_score": 8,
+    "created_at": "2026-02-01T09:00:00Z",
+    "last_updated": "2026-02-01T09:00:00Z"
+  },
+  {
+    "_id": "je2",
+    "user_id": "u1",
+    "title": "Stressful Day",
+    "content": "Too much work, feeling overwhelmed.",
+    "mood": "stressed",
+    "mood_score": 3,
+    "created_at": "2026-02-02T18:30:00Z",
+    "last_updated": "2026-02-02T19:00:00Z"
+  },
+  {
+    "_id": "je3",
+    "user_id": "u2",
+    "title": "Good News",
+    "content": "Got accepted into an internship program!",
+    "mood": "excited",
+    "mood_score": 9,
+    "created_at": "2026-02-03T11:00:00Z",
+    "last_updated": "2026-02-03T11:00:00Z"
+  },
+  {
+    "_id": "je4",
+    "user_id": "u3",
+    "title": "Tired",
+    "content": "Long day at uni, very exhausted.",
+    "mood": "tired",
+    "mood_score": 4,
+    "created_at": "2026-02-04T22:10:00Z",
+    "last_updated": "2026-02-04T22:10:00Z"
+  },
+  {
+    "_id": "je5",
+    "user_id": "u5",
+    "title": "Weekend Reflection",
+    "content": "Had a productive weekend. Finished my project.",
+    "mood": "accomplished",
+    "mood_score": 8,
+    "created_at": "2026-02-05T10:15:00Z",
+    "last_updated": "2026-02-05T10:15:00Z"
+  },
+  {
+    "_id": "je6",
+    "user_id": "u5",
+    "title": "Morning Meditation",
+    "content": "Started the day with meditation. Feeling centered.",
+    "mood": "calm",
+    "mood_score": 7,
+    "created_at": "2026-02-04T08:00:00Z",
+    "last_updated": "2026-02-04T08:00:00Z"
+  },
+  {
+    "_id": "je7",
+    "user_id": "u6",
+    "title": "Family Dinner",
+    "content": "Had a nice dinner with family. Good conversations.",
+    "mood": "happy",
+    "mood_score": 8,
+    "created_at": "2026-02-01T20:30:00Z",
+    "last_updated": "2026-02-01T20:30:00Z"
+  },
+  {
+    "_id": "je8",
+    "user_id": "u8",
+    "title": "Work Challenges",
+    "content": "Dealing with difficult coworkers today.",
+    "mood": "frustrated",
+    "mood_score": 4,
+    "created_at": "2026-02-05T17:45:00Z",
+    "last_updated": "2026-02-05T17:45:00Z"
+  },
+  {
+    "_id": "je9",
+    "user_id": "u9",
+    "title": "Missing Home",
+    "content": "Feeling homesick today. Need to call parents.",
+    "mood": "sad",
+    "mood_score": 3,
+    "created_at": "2026-01-31T14:20:00Z",
+    "last_updated": "2026-01-31T14:20:00Z"
+  },
+  {
+    "_id": "je10",
+    "user_id": "u10",
+    "title": "New Beginnings",
+    "content": "First journal entry. Hoping this helps with mindfulness.",
+    "mood": "hopeful",
+    "mood_score": 8,
+    "created_at": "2026-02-05T09:10:00Z",
+    "last_updated": "2026-02-05T09:10:00Z"
+  },
+  {
+    "_id": "je11",
+    "user_id": "u11",
+    "title": "Workout Complete",
+    "content": "Finished a tough workout. Feeling strong!",
+    "mood": "energetic",
+    "mood_score": 9,
+    "created_at": "2026-02-03T19:00:00Z",
+    "last_updated": "2026-02-03T19:00:00Z"
+  },
+  {
+    "_id": "je12",
+    "user_id": "u13",
+    "title": "Creative Flow",
+    "content": "Wrote three chapters today. In the zone!",
+    "mood": "inspired",
+    "mood_score": 9,
+    "created_at": "2026-02-04T16:45:00Z",
+    "last_updated": "2026-02-04T16:45:00Z"
+  },
+  {
+    "_id": "je13",
+    "user_id": "u14",
+    "title": "Rainy Day",
+    "content": "Stayed in and read a book. Perfect weather for it.",
+    "mood": "cozy",
+    "mood_score": 8,
+    "created_at": "2026-02-05T15:30:00Z",
+    "last_updated": "2026-02-05T15:30:00Z"
+  },
+  {
+    "_id": "je14",
+    "user_id": "u16",
+    "title": "Presentation Success",
+    "content": "My presentation went really well today!",
+    "mood": "proud",
+    "mood_score": 9,
+    "created_at": "2026-02-05T13:20:00Z",
+    "last_updated": "2026-02-05T13:20:00Z"
+  },
+  {
+    "_id": "je15",
+    "user_id": "u18",
+    "title": "Health Concern",
+    "content": "Not feeling well today. Need to rest.",
+    "mood": "unwell",
+    "mood_score": 3,
+    "created_at": "2026-02-04T11:10:00Z",
+    "last_updated": "2026-02-04T11:10:00Z"
+  },
+  {
+    "_id": "je16",
+    "user_id": "u20",
+    "title": "Date Night",
+    "content": "Had a wonderful dinner with my partner.",
+    "mood": "loved",
+    "mood_score": 10,
+    "created_at": "2026-02-05T21:00:00Z",
+    "last_updated": "2026-02-05T21:00:00Z"
+  },
+  {
+    "_id": "je17",
+    "user_id": "u5",
+    "title": "Anxious Thoughts",
+    "content": "Worried about upcoming deadlines.",
+    "mood": "anxious",
+    "mood_score": 4,
+    "created_at": "2026-02-03T22:00:00Z",
+    "last_updated": "2026-02-03T22:00:00Z"
+  },
+  {
+    "_id": "je18",
+    "user_id": "u8",
+    "title": "Learning New Skill",
+    "content": "Started learning guitar. Fingers hurt but excited!",
+    "mood": "motivated",
+    "mood_score": 7,
+    "created_at": "2026-02-04T20:15:00Z",
+    "last_updated": "2026-02-04T20:15:00Z"
+  },
+  {
+    "_id": "je19",
+    "user_id": "u11",
+    "title": "Friend Conflict",
+    "content": "Had an argument with a close friend.",
+    "mood": "upset",
+    "mood_score": 3,
+    "created_at": "2026-02-02T23:30:00Z",
+    "last_updated": "2026-02-02T23:30:00Z"
+  },
+  {
+    "_id": "je20",
+    "user_id": "u13",
+    "title": "Nature Walk",
+    "content": "Walked in the park. Saw beautiful birds.",
+    "mood": "peaceful",
+    "mood_score": 8,
+    "created_at": "2026-02-03T14:00:00Z",
+    "last_updated": "2026-02-03T14:00:00Z"
+  },
+  {
+    "_id": "je21",
+    "user_id": "u16",
+    "title": "Financial Stress",
+    "content": "Worried about bills this month.",
+    "mood": "stressed",
+    "mood_score": 2,
+    "created_at": "2026-02-03T09:45:00Z",
+    "last_updated": "2026-02-03T09:45:00Z"
+  },
+  {
+    "_id": "je22",
+    "user_id": "u18",
+    "title": "Movie Night",
+    "content": "Watched a great film with friends.",
+    "mood": "entertained",
+    "mood_score": 7,
+    "created_at": "2026-02-02T22:00:00Z",
+    "last_updated": "2026-02-02T22:00:00Z"
+  },
+  {
+    "_id": "je23",
+    "user_id": "u20",
+    "title": "Work Accomplishment",
+    "content": "Completed a major project ahead of schedule.",
+    "mood": "accomplished",
+    "mood_score": 9,
+    "created_at": "2026-02-04T16:30:00Z",
+    "last_updated": "2026-02-04T16:30:00Z"
+  },
+  {
+    "_id": "je24",
+    "user_id": "u5",
+    "title": "Morning Gratitude",
+    "content": "Grateful for good health and supportive friends.",
+    "mood": "grateful",
+    "mood_score": 8,
+    "created_at": "2026-02-02T07:30:00Z",
+    "last_updated": "2026-02-02T07:30:00Z"
+  },
+  {
+    "_id": "je25",
+    "user_id": "u8",
+    "title": "Travel Planning",
+    "content": "Booked a trip for next month. So excited!",
+    "mood": "excited",
+    "mood_score": 9,
+    "created_at": "2026-02-03T15:20:00Z",
+    "last_updated": "2026-02-03T15:20:00Z"
+  }
+]
