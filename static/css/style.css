@@ -236,6 +236,14 @@ body {
 .management-table tr:hover {
     background-color: #333;
 }
+/* ---------- Table Info ---------- */
+.table-info {
+    color: #8db99a;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: right;
+    padding: 0 8px;
+}
 
 /* Actions buttons */
 .actions {
@@ -262,27 +270,132 @@ body {
 }
 
 /* ---------- Add Buttons ---------- */
+/* ---------- Table Footer (Add Button + Pagination) ---------- */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0 25px 0;
+    padding: 0 5px;
+}
+
+/* ---------- Compact Pagination ---------- */
+.compact-pagination {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 12px;
+    background-color: #2b2b2b;
+    border-radius: 8px;
+    border: 1px solid #444;
+}
+
+.compact-pagination .page-indicator {
+    color: #8db99a;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: #232323;
+    color: #8db99a;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid #444;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.pagination-btn:hover:not(.disabled) {
+    background-color: #996299;
+    color: white;
+    border-color: #996299;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(153, 98, 153, 0.3);
+}
+
+.pagination-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: #2b2b2b;
+}
+
+/* ---------- Add Button ---------- */
 .add-btn-wrapper {
-    margin-top: 12px;
-    text-align: left;
+    margin: 0;
 }
 
 .add-btn {
     background-color: #232323;
     color: #8db99a;
     border: none;
-    padding: 8px 14px;
+    padding: 10px 16px;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 14px;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: 0.2s;
+    transition: all 0.2s;
+    white-space: nowrap;
 }
 
 .add-btn:hover {
     background-color: #2c2c2c;
     color: #996299;
     transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .table-footer {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .add-btn-wrapper {
+        text-align: center;
+    }
+    
+    .compact-pagination {
+        justify-content: center;
+    }
+}
+
+/* Alternative: Even more compact */
+.table-footer.compact {
+    margin: 12px 0 20px 0;
+}
+
+.table-footer.compact .add-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.table-footer.compact .compact-pagination {
+    padding: 6px 10px;
+}
+
+.table-footer.compact .pagination-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+}
+
+.table-footer.compact .page-indicator {
+    font-size: 12px;
 }
 
 /* ---------- Form Overlay ---------- */

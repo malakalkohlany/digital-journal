@@ -20,8 +20,8 @@ USER_COLLECTIONS = ["journal_entries", "mood_logs"]
 ADMIN_COLLECTIONS = ["usage_stats", "app_users"]
 
 USER_FIELDS = {
-    "journal_entries": ["title", "content", "mood", "mood_score", "created_at"],
-    "mood_logs": ["mood", "mood_score", "created_at"],
+    "journal_entries": ["title", "content", "created_at"],
+    "mood_logs": ["mood_label", "mood_score", "date"],
 }
 
 ADMIN_FIELDS = {
@@ -42,7 +42,8 @@ def login():
         if user:
             session["auth_id"] = user["_id"]
             session["role"] = user["role"]
-            session["app_uid"] = user.get("app_uid")
+            session["app_uid"] = "u1"
+            print(f"DEBUG: User {username} logged in. Using app_uid: u1 (all entries)")
             return redirect(url_for("overview"))
         
         return render_template("login.html", error="Invalid credentials")
@@ -133,6 +134,9 @@ def overview():
 @login_required
 def management():
     role = session["role"]
+
+    page = int(request.args.get('page', 1))
+    items_per_page = 5
     
     if role == "employee":
         db = admin_analytics_db
@@ -146,9 +150,20 @@ def management():
         query_filter = {"user_id": session.get("app_uid")}
     
     tables = {}
+    pagination_info = {}
+    
     for collection_name in collections:
         collection = db[collection_name]
-        documents = list(collection.find(query_filter))
+        
+        # Count total documents
+        total_docs = collection.count_documents({})
+        
+        # Calculate pagination
+        total_pages = (total_docs + items_per_page - 1) // items_per_page  # Ceiling division
+        skip = (page - 1) * items_per_page
+        
+        # Get paginated documents
+        documents = list(collection.find({}).skip(skip).limit(items_per_page))
         
         allowed_fields = fields_map.get(collection_name, [])
         filtered_docs = []
@@ -158,11 +173,27 @@ def management():
             for field in allowed_fields:
                 if field in doc:
                     filtered_doc[field] = doc[field]
+                else:
+                    filtered_doc[field] = ""
             filtered_docs.append(filtered_doc)
         
         tables[collection_name] = filtered_docs
+        
+        # Store pagination info for this table
+        pagination_info[collection_name] = {
+            'current_page': page,
+            'total_pages': total_pages,
+            'total_docs': total_docs,
+            'has_prev': page > 1,
+            'has_next': page < total_pages,
+            'items_per_page': items_per_page
+        }
     
-    return render_template("management.html", role=role, tables=tables)
+    return render_template("management.html", 
+                          role=role, 
+                          tables=tables, 
+                          pagination=pagination_info,
+                          current_page=page)
 
 # ---------------- DATABASE OPERATIONS ----------------
 @app.route("/create_db", methods=["POST"])

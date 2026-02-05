@@ -4,15 +4,19 @@
 {% block page_title %}Management{% endblock %}
 
 {% block content %}
-
 {% for collection_name, docs in tables.items() %}
 
 <section class="management-section">
     <h2 id="{{ collection_name }}">{{ collection_name.replace("_", " ").title() }}</h2>
+    
+    <!-- Show document count -->
+    <div class="table-info">
+        Showing {{ (pagination[collection_name].current_page - 1) * pagination[collection_name].items_per_page + 1 }} 
+        to {{ [(pagination[collection_name].current_page * pagination[collection_name].items_per_page), pagination[collection_name].total_docs]|min }} 
+    </div>
 
     <div class="table-container">
         <table class="management-table">
-
             <thead>
                 <tr>
                     {% if docs and docs[0] %}
@@ -31,15 +35,11 @@
                         <td>{{ value }}</td>
                     {% endfor %}
 
-                    <!-- ACTIONS COLUMN -->
                     <td class="actions">
-<button class="icon-btn edit-btn"
-onclick='openForm("{{ collection_name }}", {{ doc | tojson }})'>✏️</button>
+                        <button class="icon-btn edit-btn"
+                                onclick='openForm("{{ collection_name }}", {{ doc | tojson | safe }})'>✏️</button>
 
-
-                        <form method="POST"
-                              action="{{ url_for('delete_document') }}"
-                              style="display:inline;">
+                        <form method="POST" action="{{ url_for('delete_document') }}" style="display:inline;">
                             <input type="hidden" name="collection" value="{{ collection_name }}">
                             <input type="hidden" name="doc_id" value="{{ doc['_id'] }}">
                             <button class="icon-btn delete-btn" type="submit">🗑️</button>
@@ -48,24 +48,52 @@ onclick='openForm("{{ collection_name }}", {{ doc | tojson }})'>✏️</button>
                 </tr>
                 {% endfor %}
             </tbody>
-
         </table>
     </div>
 
-    <!-- ADD BUTTON -->
-    <div class="add-btn-wrapper">
-        <button class="add-btn" onclick="openForm('{{ collection_name }}')">
-            ➕ Add {{ collection_name.replace("_", " ").title() }}
-        </button>
+    <!-- Combined Add Button and Pagination -->
+    <div class="table-footer">
+        <!-- Add Button on left -->
+        <div class="add-btn-wrapper">
+            <button class="add-btn" onclick="openForm('{{ collection_name }}')">
+                ➕ Add {{ collection_name.replace("_", " ").title() }}
+            </button>
+        </div>
+
+        <!-- Pagination on right -->
+        <div class="compact-pagination">
+            <span class="page-indicator">
+                Page {{ pagination[collection_name].current_page }} of {{ pagination[collection_name].total_pages }}
+            </span>
+            
+            <div class="pagination-buttons">
+                {% if pagination[collection_name].has_prev %}
+                    <a href="{{ url_for('management', page=pagination[collection_name].current_page - 1) }}#{{ collection_name }}" 
+                       class="pagination-btn prev" title="Previous page">
+                        ◀
+                    </a>
+                {% else %}
+                    <span class="pagination-btn prev disabled" title="Previous page">◀</span>
+                {% endif %}
+                
+                {% if pagination[collection_name].has_next %}
+                    <a href="{{ url_for('management', page=pagination[collection_name].current_page + 1) }}#{{ collection_name }}" 
+                       class="pagination-btn next" title="Next page">
+                        ▶
+                    </a>
+                {% else %}
+                    <span class="pagination-btn next disabled" title="Next page">▶</span>
+                {% endif %}
+            </div>
+        </div>
     </div>
 
 </section>
 
 <hr>
-
 {% endfor %}
 
-<!-- Single Form Overlay -->
+<!-- Form overlay -->
 <div class="form-overlay hidden" id="dynamic-form-overlay">
     <form class="management-form" method="POST" action="{{ url_for('save_document') }}">
         <h3 id="form-title">Add / Update</h3>
@@ -79,4 +107,4 @@ onclick='openForm("{{ collection_name }}", {{ doc | tojson }})'>✏️</button>
     </form>
 </div>
 
-{% endblock %}
+{% endblock %} 
