@@ -303,3 +303,19 @@ document.addEventListener('click', function(event) {
 document.addEventListener('DOMContentLoaded', function() {
     // Any initialization code
 });
+
+function editJournalEntry(entryId) {
+    // Get the card element
+    const card = document.querySelector(`.journal-card[data-entry-id="${entryId}"]`);
+    if (!card) {
+        console.error('Card not found:', entryId);
+        return;
+    }
+    
+    // Get entry data from data attribute
+    const entryData = JSON.parse(card.getAttribute('data-entry'));
+    console.log('Editing entry:', entryData);
+    
+    // Open the form with entry data
+    openJournalForm(entryData);
+}

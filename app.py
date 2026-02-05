@@ -138,13 +138,38 @@ def my_journal():
     if session.get("role") != "user":
         return redirect(url_for("overview"))
     
-    # Get user's journal entries
-    user_id = session.get("app_uid")
-    entries = list(journal_user_db["journal_entries"].find(
-        {"user_id": user_id}
-    ).sort("created_at", -1))  # Newest first
+    # Get page number from query parameter, default to 1
+    page = int(request.args.get('page', 1))
+    entries_per_page = 6  # Show 6 entries per page
     
-    return render_template("my_journal.html", entries=entries)
+    user_id = session.get("app_uid")
+    
+    # Count total entries
+    total_entries = journal_user_db["journal_entries"].count_documents({"user_id": user_id})
+    
+    # Calculate pagination
+    total_pages = max(1, (total_entries + entries_per_page - 1) // entries_per_page)  # Ceiling division
+    page = min(max(1, page), total_pages)  # Ensure page is within bounds
+    skip = (page - 1) * entries_per_page
+    
+    # Get paginated entries
+    entries_cursor = journal_user_db["journal_entries"].find(
+        {"user_id": user_id}
+    ).sort("created_at", -1).skip(skip).limit(entries_per_page)
+    
+    # Convert cursor to list
+    entries = []
+    for entry in entries_cursor:
+        entry["_id"] = str(entry["_id"])
+        entries.append(entry)
+    
+    return render_template(
+        "my_journal.html",
+        entries=entries,
+        current_page=page,
+        total_pages=total_pages,
+        total_entries=total_entries
+    )
 
 @app.route("/save_journal_entry", methods=["POST"])
 @login_required

@@ -6,11 +6,17 @@
 <div class="journal-container">
     <!-- Header with Add Button -->
     <div class="journal-header">
-        <h2>📓 My Digital Journal</h2>
+        <h2>My Digital Journal</h2>
         <button class="add-entry-btn" onclick="openJournalForm()">
-            ✍️ New Entry
+            New Entry
         </button>
     </div>
+
+    <!-- Journal Stats -->
+    <!-- <div class="journal-stats">
+        <span class="entries-count">Total Entries: {{ total_entries }}</span>
+        <span class="page-info">Page {{ current_page }} of {{ total_pages }}</span>
+    </div> -->
 
     <!-- Journal Entries Grid -->
     <div class="journal-entries-grid">
@@ -32,7 +38,7 @@
                 <div class="entry-content">
                     <div class="entry-header">
                         <h3 class="entry-title">{{ entry.title }}</h3>
-                       
+                        <span class="entry-date">{{ entry.created_at }}</span>
                     </div>
                     
                     <div class="entry-text">
@@ -72,11 +78,49 @@
                 <h3>Your journal is empty</h3>
                 <p>Start your journaling journey by adding your first entry.</p>
                 <button class="add-entry-btn" onclick="openJournalForm()">
-                    ✍️ Write First Entry
+                    Write First Entry
                 </button>
             </div>
         {% endif %}
     </div>
+
+    <!-- Pagination -->
+        <!-- Pagination -->
+    {% if total_pages > 1 %}
+    <div class="journal-pagination">
+        <!-- Show entries info -->
+        <div class="pagination-info">
+            Showing {{ ((current_page - 1) * 6) + 1 }} 
+            to {{ [current_page * 6, total_entries]|min }} 
+            of {{ total_entries }} entries
+        </div>
+        
+        <div class="pagination-controls">
+            <!-- Previous Button -->
+            {% if current_page > 1 %}
+                <a href="{{ url_for('my_journal', page=current_page - 1) }}" class="page-btn prev">
+                    ◀
+                </a>
+            {% else %}
+                <span class="page-btn prev disabled">◀</span>
+            {% endif %}
+            
+            <!-- Page Indicator -->
+            <span class="page-indicator">
+                Page <strong>{{ current_page }}</strong> of {{ total_pages }}
+            </span>
+            
+            <!-- Next Button -->
+            {% if current_page < total_pages %}
+                <a href="{{ url_for('my_journal', page=current_page + 1) }}" class="page-btn next">
+                    ▶
+                </a>
+            {% else %}
+                <span class="page-btn next disabled">▶</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
 </div>
 
 <!-- Journal Form Container (Initially hidden) -->
@@ -105,11 +149,11 @@
             <div class="form-group mood-selection">
                 <label>How are you feeling?</label>
                 <div class="mood-options">
-                    {% for mood in ['Happy', 'Sad', 'Excited', 'Calm', 'Anxious', 'Grateful', 'Tired', 'Motivated'] %}
+                    {% for mood in ['Happy', 'Sad', 'Stressed', 'Peaceful', 'Tired'] %}
                     <label class="mood-option">
                         <input type="radio" name="mood" value="{{ mood }}" required>
                         <div class="mood-icon">
-                            <img src="{{ url_for('static', filename='images/moods/' + mood|lower + '.png') }}" 
+                            <img src="{{ url_for('static', filename='images/' + mood|lower + '.png') }}" 
                                  alt="{{ mood }}">
                         </div>
                         <span class="mood-name">{{ mood }}</span>
@@ -138,18 +182,7 @@
                           class="journal-textarea"></textarea>
                 <div class="textarea-tools">
                     <span class="char-count">0 characters</span>
-                    <button type="button" class="format-btn" onclick="formatText('bold')"><b>B</b></button>
-                    <button type="button" class="format-btn" onclick="formatText('italic')"><i>I</i></button>
                 </div>
-            </div>
-            
-            <!-- Tags -->
-            <div class="form-group">
-                <input type="text" 
-                       id="entryTags" 
-                       name="tags" 
-                       placeholder="Add tags (separate with commas)" 
-                       class="journal-input">
             </div>
             
             <!-- Form Actions -->
@@ -158,7 +191,7 @@
                     Cancel
                 </button>
                 <button type="submit" class="save-btn">
-                    💾 Save Entry
+                    Save Entry
                 </button>
             </div>
         </form>
