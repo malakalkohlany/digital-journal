@@ -130,19 +130,78 @@ def overview():
 
 
 #----------------- My journal --------------------
+# Add these routes to your app.py
+
 @app.route("/my_journal")
 @login_required
 def my_journal():
-    if session["role"] != "user":
+    if session.get("role") != "user":
         return redirect(url_for("overview"))
     
+    # Get user's journal entries
     user_id = session.get("app_uid")
-    entries = list(journal_user_db["journal_entries"].find({"user_id": user_id}).sort("created_at", -1))
-    
-    for entry in entries:
-        entry["_id"] = str(entry["_id"])
+    entries = list(journal_user_db["journal_entries"].find(
+        {"user_id": user_id}
+    ).sort("created_at", -1))  # Newest first
     
     return render_template("my_journal.html", entries=entries)
+
+@app.route("/save_journal_entry", methods=["POST"])
+@login_required
+def save_journal_entry():
+    if session.get("role") != "user":
+        return redirect(url_for("overview"))
+    
+    entry_id = request.form.get("entry_id")
+    title = request.form.get("title")
+    content = request.form.get("content")
+    mood = request.form.get("mood")
+    mood_score = request.form.get("mood_score")
+    tags = request.form.get("tags", "").split(",")
+    
+    # Clean up tags
+    tags = [tag.strip() for tag in tags if tag.strip()]
+    
+    entry_data = {
+        "user_id": session.get("app_uid"),
+        "title": title,
+        "content": content,
+        "mood": mood,
+        "mood_score": int(mood_score) if mood_score else 5,
+        "tags": tags,
+        "last_updated": datetime.now()
+    }
+    
+    if entry_id:
+        # Update existing entry
+        journal_user_db["journal_entries"].update_one(
+            {"_id": entry_id, "user_id": session.get("app_uid")},
+            {"$set": entry_data}
+        )
+        flash("Entry updated successfully!", "success")
+    else:
+        # Create new entry
+        entry_data["created_at"] = datetime.now()
+        journal_user_db["journal_entries"].insert_one(entry_data)
+        flash("New entry created!", "success")
+    
+    return redirect(url_for("my_journal"))
+
+@app.route("/delete_journal_entry", methods=["POST"])
+@login_required
+def delete_journal_entry():
+    if session.get("role") != "user":
+        return redirect(url_for("overview"))
+    
+    entry_id = request.form.get("entry_id")
+    
+    if entry_id:
+        journal_user_db["journal_entries"].delete_one(
+            {"_id": entry_id, "user_id": session.get("app_uid")}
+        )
+        flash("Entry deleted successfully!", "success")
+    
+    return redirect(url_for("my_journal"))
 
 # ---------------- MANAGEMENT PAGE ----------------
 @app.route("/management")

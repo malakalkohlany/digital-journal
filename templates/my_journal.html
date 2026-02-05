@@ -4,17 +4,164 @@
 
 {% block content %}
 <div class="journal-container">
-    <h2>My Journal Entries</h2>
-    {% if entries %}
-        {% for entry in entries %}
-            <div class="journal-entry">
-                <h3>{{ entry.title }}</h3>
-                <p>{{ entry.content }}</p>
-                <small>{{ entry.created_at }}</small>
+    <!-- Header with Add Button -->
+    <div class="journal-header">
+        <h2>📓 My Digital Journal</h2>
+        <button class="add-entry-btn" onclick="openJournalForm()">
+            ✍️ New Entry
+        </button>
+    </div>
+
+    <!-- Journal Entries Grid -->
+    <div class="journal-entries-grid">
+        {% if entries %}
+            {% for entry in entries %}
+            <div class="journal-card" data-entry-id="{{ entry._id }}">
+                <!-- Mood Image Container (Right Side) -->
+                <div class="mood-image-container">
+                    <img src="{{ url_for('static', filename='images/' + entry.mood|lower + '.png') }}" 
+                         alt="{{ entry.mood }} mood" 
+                         class="mood-image">
+                    <div class="mood-label">{{ entry.mood }}</div>
+                    {% if entry.mood_score %}
+                    <div class="mood-score">Score: {{ entry.mood_score }}/10</div>
+                    {% endif %}
+                </div>
+
+                <!-- Entry Content (Left Side) -->
+                <div class="entry-content">
+                    <div class="entry-header">
+                        <h3 class="entry-title">{{ entry.title }}</h3>
+                       
+                    </div>
+                    
+                    <div class="entry-text">
+                        {{ entry.content|safe|truncate(300) }}
+                        {% if entry.content|length > 300 %}
+                            <span class="read-more">... <a href="#" onclick="expandEntry('{{ entry._id }}')">Read more</a></span>
+                        {% endif %}
+                    </div>
+                    
+                    {% if entry.tags %}
+                    <div class="entry-tags">
+                        {% for tag in entry.tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Actions -->
+                    <div class="entry-actions">
+                        <button class="edit-entry-btn" onclick="editJournalEntry('{{ entry._id }}')">
+                            ✏️ Edit
+                        </button>
+                        <form method="POST" action="{{ url_for('delete_journal_entry') }}" class="inline-form">
+                            <input type="hidden" name="entry_id" value="{{ entry._id }}">
+                            <button type="submit" class="delete-entry-btn" onclick="return confirm('Delete this entry?')">
+                                🗑️ Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
-        {% endfor %}
-    {% else %}
-        <p>No journal entries available.</p>
-    {% endif %}
+            {% endfor %}
+        {% else %}
+            <!-- Empty State -->
+            <div class="empty-journal">
+                <div class="empty-icon">📔</div>
+                <h3>Your journal is empty</h3>
+                <p>Start your journaling journey by adding your first entry.</p>
+                <button class="add-entry-btn" onclick="openJournalForm()">
+                    ✍️ Write First Entry
+                </button>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Journal Form Container (Initially hidden) -->
+<div id="journalFormContainer" class="journal-form-container hidden">
+    <div class="journal-form-wrapper">
+        <form id="journalForm" method="POST" action="{{ url_for('save_journal_entry') }}">
+            <input type="hidden" id="entryId" name="entry_id" value="">
+            
+            <!-- Form Header -->
+            <div class="form-header">
+                <h3 id="formTitle">New Journal Entry</h3>
+                <button type="button" class="close-form-btn" onclick="closeJournalForm()">×</button>
+            </div>
+            
+            <!-- Title -->
+            <div class="form-group">
+                <input type="text" 
+                       id="entryTitle" 
+                       name="title" 
+                       placeholder="Entry Title" 
+                       required
+                       class="journal-input title-input">
+            </div>
+            
+            <!-- Mood Selection -->
+            <div class="form-group mood-selection">
+                <label>How are you feeling?</label>
+                <div class="mood-options">
+                    {% for mood in ['Happy', 'Sad', 'Excited', 'Calm', 'Anxious', 'Grateful', 'Tired', 'Motivated'] %}
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="{{ mood }}" required>
+                        <div class="mood-icon">
+                            <img src="{{ url_for('static', filename='images/moods/' + mood|lower + '.png') }}" 
+                                 alt="{{ mood }}">
+                        </div>
+                        <span class="mood-name">{{ mood }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <div class="mood-score-slider">
+                    <label for="moodScore">Mood Score: <span id="scoreValue">5</span>/10</label>
+                    <input type="range" 
+                           id="moodScore" 
+                           name="mood_score" 
+                           min="1" 
+                           max="10" 
+                           value="5"
+                           class="score-slider">
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="form-group">
+                <textarea id="entryContent" 
+                          name="content" 
+                          placeholder="Write your thoughts here..." 
+                          rows="10"
+                          required
+                          class="journal-textarea"></textarea>
+                <div class="textarea-tools">
+                    <span class="char-count">0 characters</span>
+                    <button type="button" class="format-btn" onclick="formatText('bold')"><b>B</b></button>
+                    <button type="button" class="format-btn" onclick="formatText('italic')"><i>I</i></button>
+                </div>
+            </div>
+            
+            <!-- Tags -->
+            <div class="form-group">
+                <input type="text" 
+                       id="entryTags" 
+                       name="tags" 
+                       placeholder="Add tags (separate with commas)" 
+                       class="journal-input">
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" onclick="closeJournalForm()">
+                    Cancel
+                </button>
+                <button type="submit" class="save-btn">
+                    💾 Save Entry
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 {% endblock %}

@@ -170,3 +170,136 @@ document.addEventListener('click', function(event) {
         toggleDbForm();
     }
 });
+
+
+// Journal form functionality
+function openJournalForm(entryData = null) {
+    const formContainer = document.getElementById('journalFormContainer');
+    const form = document.getElementById('journalForm');
+    const formTitle = document.getElementById('formTitle');
+    const entryIdInput = document.getElementById('entryId');
+    const titleInput = document.getElementById('entryTitle');
+    const contentInput = document.getElementById('entryContent');
+    const tagsInput = document.getElementById('entryTags');
+    const moodScoreInput = document.getElementById('moodScore');
+    const scoreValue = document.getElementById('scoreValue');
+    
+    // Reset form
+    form.reset();
+    
+    if (entryData) {
+        // Edit mode
+        formTitle.textContent = 'Edit Journal Entry';
+        entryIdInput.value = entryData._id;
+        titleInput.value = entryData.title || '';
+        contentInput.value = entryData.content || '';
+        tagsInput.value = entryData.tags ? entryData.tags.join(', ') : '';
+        
+        // Set mood
+        if (entryData.mood) {
+            const moodRadio = document.querySelector(`input[name="mood"][value="${entryData.mood}"]`);
+            if (moodRadio) moodRadio.checked = true;
+        }
+        
+        // Set mood score
+        if (entryData.mood_score) {
+            moodScoreInput.value = entryData.mood_score;
+            scoreValue.textContent = entryData.mood_score;
+        }
+    } else {
+        // Add mode
+        formTitle.textContent = 'New Journal Entry';
+        entryIdInput.value = '';
+        moodScoreInput.value = 5;
+        scoreValue.textContent = '5';
+    }
+    
+    // Update character count
+    updateCharCount();
+    
+    // Show form with animation
+    formContainer.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeJournalForm() {
+    const formContainer = document.getElementById('journalFormContainer');
+    formContainer.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+}
+
+// Mood score slider
+document.getElementById('moodScore').addEventListener('input', function() {
+    document.getElementById('scoreValue').textContent = this.value;
+});
+
+// Character count
+function updateCharCount() {
+    const content = document.getElementById('entryContent');
+    const charCount = content.value.length;
+    document.querySelector('.char-count').textContent = `${charCount} characters`;
+}
+
+document.getElementById('entryContent').addEventListener('input', updateCharCount);
+
+// Text formatting
+function formatText(type) {
+    const textarea = document.getElementById('entryContent');
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selectedText = textarea.value.substring(start, end);
+    
+    let formattedText = '';
+    switch(type) {
+        case 'bold':
+            formattedText = `**${selectedText}**`;
+            break;
+        case 'italic':
+            formattedText = `*${selectedText}*`;
+            break;
+    }
+    
+    textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+    textarea.focus();
+    textarea.setSelectionRange(start + formattedText.length, start + formattedText.length);
+}
+
+// Expand entry to read more
+function expandEntry(entryId) {
+    // You can implement this with AJAX or a separate detail page
+    alert('This would show the full entry. Implement with AJAX or detail page.');
+}
+
+// Edit entry
+function editJournalEntry(entryId) {
+    // Get entry data (you'll need to pass this from Flask or fetch via AJAX)
+    const card = document.querySelector(`.journal-card[data-entry-id="${entryId}"]`);
+    const entryData = {
+        _id: entryId,
+        title: card.querySelector('.entry-title').textContent,
+        content: card.querySelector('.entry-text').textContent,
+        mood: card.querySelector('.mood-label').textContent,
+        mood_score: card.querySelector('.mood-score')?.textContent.replace('Score: ', '').replace('/10', ''),
+        tags: Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent)
+    };
+    
+    openJournalForm(entryData);
+}
+
+// Close form when clicking outside
+document.addEventListener('click', function(event) {
+    const formContainer = document.getElementById('journalFormContainer');
+    const formWrapper = document.querySelector('.journal-form-wrapper');
+    
+    if (formContainer && !formContainer.classList.contains('hidden') && 
+        !formWrapper.contains(event.target) && 
+        !event.target.classList.contains('add-entry-btn') &&
+        !event.target.closest('.add-entry-btn')) {
+        closeJournalForm();
+    }
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Any initialization code
+});
