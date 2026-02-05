@@ -10,32 +10,82 @@ function openForm(collection, doc = null) {
         return;
     }
 
+    // Reset form
     formFields.innerHTML = "";
     formCollection.value = collection;
     formDocId.value = "";
 
+    console.log("Opening form for:", collection, doc);
+
+    /* ================= EDIT MODE ================= */
     if (doc) {
         title.innerText = "Edit Document";
         formDocId.value = doc._id || "";
 
-        for (const key in doc) {
-            if (key === "_id") continue;
+        // Get the table for this collection to see what fields to show
+        const header = document.getElementById(collection);
+        if (header) {
+            const section = header.closest(".management-section");
+            const table = section.querySelector("table");
+            const headers = table.querySelectorAll("th");
+            
+            // Extract field names from headers (excluding Actions)
+            const headerFields = [];
+            headers.forEach(th => {
+                const field = th.innerText.toLowerCase().replaceAll(" ", "_");
+                if (field !== "actions" && field !== "_id") {
+                    headerFields.push(field);
+                }
+            });
+            
+            console.log("Header fields:", headerFields);
+            
+            // Create form fields based on headers
+            headerFields.forEach(field => {
+                const label = document.createElement("label");
+                label.innerText = field.replaceAll("_", " ");
+                label.htmlFor = `field_${field}`;
 
-            const label = document.createElement("label");
-            label.innerText = key.replaceAll("_", " ");
+                const input = document.createElement("input");
+                input.id = `field_${field}`;
+                input.name = field;
+                input.value = doc[field] || "";
+                input.className = "form-input";
 
-            const input = document.createElement("input");
-            input.name = key;
-            input.value = doc[key];
-            input.className = "form-input";
+                formFields.appendChild(label);
+                formFields.appendChild(input);
+            });
+        } else {
+            // Fallback: create fields from document keys
+            for (const key in doc) {
+                if (key === "_id") continue;
 
-            formFields.appendChild(label);
-            formFields.appendChild(input);
+                const label = document.createElement("label");
+                label.innerText = key.replaceAll("_", " ");
+                label.htmlFor = `field_${key}`;
+
+                const input = document.createElement("input");
+                input.id = `field_${key}`;
+                input.name = key;
+                input.value = doc[key] || "";
+                input.className = "form-input";
+
+                formFields.appendChild(label);
+                formFields.appendChild(input);
+            }
         }
+
+    /* ================= ADD MODE ================= */
     } else {
         title.innerText = "Add Document";
 
+        // Find the table for this collection
         const header = document.getElementById(collection);
+        if (!header) {
+            console.error("Collection header not found:", collection);
+            return;
+        }
+
         const section = header.closest(".management-section");
         const table = section.querySelector("table");
         const headers = table.querySelectorAll("th");
@@ -43,14 +93,17 @@ function openForm(collection, doc = null) {
         headers.forEach(th => {
             const field = th.innerText.toLowerCase().replaceAll(" ", "_");
 
+            // Skip Actions and _id columns
             if (field === "actions" || field === "_id") return;
 
             const label = document.createElement("label");
             label.innerText = field.replaceAll("_", " ");
+            label.htmlFor = `field_${field}`;
 
             const input = document.createElement("input");
+            input.id = `field_${field}`;
             input.name = field;
-            input.placeholder = field;
+            input.placeholder = field.replaceAll("_", " ");
             input.className = "form-input";
 
             formFields.appendChild(label);
