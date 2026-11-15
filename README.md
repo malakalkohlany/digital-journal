@@ -147,7 +147,7 @@ The repository includes JSON files under `db/`. The intended seed command is:
 py -3 db.py
 ```
 
-The current seed script is **not reliable**: it imports the administrator files into `admin_db` and keeps the `admin_analytics_db.` prefix in the collection names, while `app.py` reads `admin_analytics_db.app_users` and `admin_analytics_db.usage_stats`. Until `db.py` is corrected, import the JSON files manually with `mongoimport` or fix the database and collection mapping before running the application.
+The current seed script is **not reliable**: it imports the administrator files into `admin_db` and keeps the `admin_analytics_db.` prefix in the collection names, while `app.py` reads `admin_analytics_db.app_users` and `admin_analytics_db.usage_stats`. The login collection is also named `auth-users` in the JSON file but `auth_users` in the application. Until `db.py` is corrected, import the JSON files manually with `mongoimport` or fix the database and collection mapping before running the application.
 
 ### Demo accounts
 
